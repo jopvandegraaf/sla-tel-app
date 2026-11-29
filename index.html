@@ -451,7 +451,7 @@
             { id: 'udea-mango', artikel: '1267', naam: 'MANGO BLOKJES doos (10x300 gram) — uitgifte per zak 300 gr', leverancier: 'UDEA', locatie: 'VRIEZER', categorie: 'DKW', par: 3, min: 2, slabase: '0004', vraag: { di: [1, 1.6], do: [0.6, 0.8], za: [0.4, 0.7] } }, // SLAbase 0004: dagpiek 1.6 (DI 1.6, DO 0.8, ZA 0.7) x 1.5 | tel en bestel per doos, uitgifte aan winkels per zak 300 gr
 
             // ── BROOD · VANMENNO · VRIEZER
-            { id: 'vhc-brood', artikel: '', naam: 'DESEMBROOD WIT streng per 8 (10 strengen per doos)', leverancier: 'VANMENNO', locatie: 'VRIEZER', categorie: 'BROOD', par: 20, min: 8 }, // SLAbase 0007 is doos (80 x 50 g): max 6/dag, 10/week -> MIN 8 dekt dat als de telling per doos is
+            { id: 'vhc-brood', artikel: '', naam: 'DESEMBROOD WIT streng per 8 (10 strengen per doos)', leverancier: 'VANMENNO', locatie: 'VRIEZER', categorie: 'BROOD', par: 20, min: 8, slabase: '0007' }, // SLAbase 0007 is doos (80 x 50 g): max 6/dag, 10/week -> MIN 8 dekt dat als de telling per doos is
 
             // ── BROOD · TSANTOS · VRIEZER
             { id: 'tsantos-pita', artikel: '', naam: 'PITA BROOD', leverancier: 'TSANTOS', locatie: 'VRIEZER', categorie: 'BROOD', par: 0, min: 0 },
@@ -490,6 +490,14 @@
             { id: 'dateables-cocos', artikel: '', naam: 'DATEABLES BITE ME! (COCOS) bak (10 st)', leverancier: 'Dateables', locatie: 'ORDERPICK CEL', categorie: 'ZOET', par: 0, min: 0, dagPar: { za: { par: 22, min: 22 } }, slabase: '7008', vraag: { di: [5.3, 7], do: [3.7, 5], za: [5.0, 6] }, signaal: true }, // 08-11-2026: bak van 10 (was 25). SLAbase 7008 sinds 19-10, in bakjes van 10: levering wo gem 5.3/max 7, vr 3.7/5, zo 5.0/6 = ~14 per week. Weekbestelling bij Dateables (vr 11:00, ophalen zo): PAR za = week + zondag + 3 buffer
             { id: 'dateables-matcha', artikel: '', naam: 'DATEABLES MATCHA! bak (10 st)', leverancier: 'Dateables', locatie: 'ORDERPICK CEL', categorie: 'ZOET', par: 0, min: 0, dagPar: { za: { par: 13, min: 13 } }, slabase: '7010', vraag: { di: [3.3, 6], do: [3.0, 4], za: [2.3, 3] }, signaal: true }, // 08-11-2026: bak van 10 (was 25). SLAbase 7010 sinds 19-10, in bakjes van 10: levering wo gem 3.3/max 6, vr 3.0/4, zo 2.3/3 = ~9 per week. PAR za = week + zondag + 2 buffer
             { id: 'dateables-berry', artikel: '', naam: 'DATEABLES BERRY! bak (10 st)', leverancier: 'Dateables', locatie: 'ORDERPICK CEL', categorie: 'ZOET', par: 0, min: 0, dagPar: { za: { par: 18, min: 18 } }, slabase: '7011', vraag: { di: [3.3, 7], do: [4.5, 5], za: [4.0, 7] }, signaal: true }, // 08-11-2026: bak van 10 (was 25). SLAbase 7011 sinds 19-10, in bakjes van 10: levering wo gem 3.3/max 7, vr 4.5/5, zo 4.0/7 = ~12 per week. PAR za = week + zondag + 2 buffer
+
+            // ── TOPPINGS · noten, zaden en crunch · MAGAZIJN
+            // 29-11-2026 (Jop): op de tellijst zodat de naleverlijst in SLAbase ziet of er nog is.
+            // Geteld in de SLAbase-eenheid (de box of zak die naar de winkel gaat). Alleen tellen: PAR/MIN volgt.
+            { id: 'keuken-pompoenpitten', artikel: '', naam: 'POMPOENPITTEN box (1 kg)', leverancier: 'SLA KEUKEN', locatie: 'MAGAZIJN', categorie: 'TOPPINGS', par: 0, min: 0, telEenheid: 'box (1 kg)', slabase: '9001' }, // omgepakt uit DO-IT 20 kg (14200)
+            { id: 'keuken-dukkah', artikel: '', naam: "SLA'S DUKKAH box (1 kg)", leverancier: 'SLA KEUKEN', locatie: 'MAGAZIJN', categorie: 'TOPPINGS', par: 0, min: 0, telEenheid: 'box (1 kg)', slabase: '9007' }, // eigen productie, recept HW-09
+            { id: 'keuken-croutons', artikel: '', naam: 'DESEM CROUTONS box (1 kg)', leverancier: 'SLA KEUKEN', locatie: 'MAGAZIJN', categorie: 'TOPPINGS', par: 0, min: 0, telEenheid: 'box (1 kg)', slabase: '6017' }, // eigen productie, recept HW-15
+            { id: 'dunyong-furikake', artikel: '27316', naam: 'FURIKAKE wasabi Okaya zak (500 g)', leverancier: 'DUN YONG', locatie: 'MAGAZIJN', categorie: 'TOPPINGS', par: 0, min: 0, telEenheid: 'zak (500 g)', slabase: '9006' },
 
             // ── NON-FOOD · JK VERPAKKINGEN · MAGAZIJN — WEEKTELLING (woensdag)
             { id: 'jk-kookzakken', artikel: '', naam: 'KOOKZAKKEN keuken kip', leverancier: 'JK VERPAKKINGEN', locatie: 'MAGAZIJN', categorie: 'NON-FOOD', par: 0, min: 0, telEenheid: 'zak (100 stuks)', ritme: 'week' },
@@ -558,11 +566,17 @@
         const ID_MIGRATIE = { 'udea-192': 'udea-196', 'postuma-gelebiet': 'udea-277', 'udea-soeptomaten': 'udea-214', 'udea-waspeen': 'udea-winterpeen' };
 
         const LOCATIE_VOLGORDE = ['ORDERPICK CEL', 'MAGAZIJN', 'VRIEZER'];
-        const LEVERANCIER_VOLGORDE = ['UDEA', 'POSTUMA', 'VHC', 'JET DRINKS', 'BAIN BREWING', 'STEANS', 'DUN YONG', 'VANMENNO', 'TSANTOS', 'Kraats', 'SOLSTICE', 'Jan Veerman', 'Dateables', 'JK VERPAKKINGEN'];
+        const LEVERANCIER_VOLGORDE = ['UDEA', 'POSTUMA', 'VHC', 'JET DRINKS', 'BAIN BREWING', 'STEANS', 'DUN YONG', 'VANMENNO', 'TSANTOS', 'Kraats', 'SOLSTICE', 'Jan Veerman', 'Dateables', 'SLA KEUKEN', 'JK VERPAKKINGEN'];
         const MAIN_SUPPLIERS = ['UDEA', 'POSTUMA', 'VHC', 'BAIN BREWING', 'JET DRINKS', 'STEANS', 'JK VERPAKKINGEN'];
         const MAIL_TO = 'jop@ilovesla.com,mischa@ilovesla.com';
         // Google Apps Script die de mail met Excel-bijlage verstuurt
         const GAS_URL = 'https://script.google.com/macros/s/AKfycbytHJ8WflY7Nq3MNNr76nTDs9mstRMMzv8d7uubT4wly0hX-qRTbvYitvCj9ThOMz7W/exec';
+
+        // Telling ook naar Supabase (tabel tellijst_log), zodat de naleverlijst in SLAbase per artikel
+        // de keukenvoorraad kan laten zien (29-11-2026). Zelfde project en publieke sleutel als SLAbase.
+        // Niet-blokkerend: lukt het niet, dan gaat de mail gewoon door.
+        const SB_URL = 'https://ecwtolkxixlnrtbjtyzk.supabase.co';
+        const SB_KEY = 'sb_publishable_K7rxpzPCiAqr3FjJczpCIg_QFqPP4Nk';
 
         // localStorage kan falen (privé-modus, volle opslag) — dan werkt de app gewoon zonder bewaren
         const store = {
@@ -948,6 +962,57 @@
             });
         }
 
+        function nieuweUuid() {
+            try { if (crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) { /* oudere browser */ }
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+                const r = Math.random() * 16 | 0;
+                return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+            });
+        }
+
+        // Alle getelde producten als één batch naar tellijst_log. Geeft een promise die nooit faalt.
+        function logTelling(datum, besteldag) {
+            try {
+                const batch = nieuweUuid();
+                const rows = products.filter(isGeteld).map(p => {
+                    const pm = getParMin(p);
+                    const r = getBestelRegel(p);
+                    return {
+                        batch_id: batch,
+                        telling_datum: datum,
+                        besteldag: besteldag,
+                        product_id: p.id,
+                        naam: p.naam,
+                        leverancier: p.leverancier,
+                        voorraad: getVoorraad(p),
+                        par: Number(pm.par) || 0,
+                        min_voorraad: Number(pm.min) || 0,
+                        advies: r ? r.qty : 0,
+                        bestel_eenheid: p.bestelEenheid || null,
+                        slabase_nr: p.slabase || null,
+                        artikel: p.artikel || null,
+                        geteld: counts[p.id],
+                        tel_eenheid: p.telEenheid || null,
+                        bron: 'tel-app'
+                    };
+                });
+                if (!rows.length) return Promise.resolve(true);
+                const body = JSON.stringify(rows);
+                return fetch(SB_URL + '/rest/v1/tellijst_log', {
+                    method: 'POST',
+                    headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+                    body: body,
+                    keepalive: body.length < 60000
+                }).then(res => {
+                    if (!res.ok) console.warn('[tel-app] tellijst_log: HTTP ' + res.status);
+                    return res.ok;
+                }).catch(e => { console.warn('[tel-app] tellijst_log mislukt:', e && e.message); return false; });
+            } catch (e) {
+                console.warn('[tel-app] tellijst_log mislukt:', e && e.message);
+                return Promise.resolve(false);
+            }
+        }
+
         function exportToExcel() {
             if (bezigMetVerzenden) return;
             if (!navigator.onLine) {
@@ -1132,6 +1197,8 @@
                 filename: filename,
                 excel: wbout
             });
+
+            logTelling(date, dag); // los van de mail: SLAbase-naleverlijst ziet de keukenvoorraad
 
             const iframeName = 'gas_iframe_' + Date.now();
             const iframe = document.createElement('iframe');
