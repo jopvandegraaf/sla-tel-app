@@ -391,6 +391,7 @@
                 <li><b>Alleen tellen + ⚠️ signaal:</b> granaatappel (vaste levering di 12, do 11, za 16 dozen sinds 01-12-2026) en eieren. Zit de voorraad (plus vaste levering) onder de piek, dan staat dat in de mail onder „LET OP”. Pita, matcha en zalm worden alleen geteld.</li>
                 <li><b>Nieuw menu HW26/27 (bijgewerkt 25-11-2026):</b> koriander, limoen, spinazie, mais, mangopuree, ginger shot, edamame en coco daily delight zijn uit het assortiment en uit de app gehaald (27-11-2026). Nieuw: munt en platte peterselie (Postuma, tempex van 20 bos, de keuken pakt om naar per bos), rucola (Postuma, per 1 kg), boerenkool gesneden (Postuma, per 3 kg) en Danish blue (Udea, per 1 kg). Sinds 01-12-2026 hebben rucola, boerenkool en Danish blue een PAR/MIN: de eerste levering (opstartvulling) telt niet mee, boerenkool loopt via de bestellingen Lemony kale (0,31 zak per box). Nog maar een week cijfers: half december opnieuw bekijken.</li>
                 <li><b>Toppings (01-12-2026):</b> pompoenpitten, dukkah, croutons en furikake hebben nu een PAR/MIN (houdbaar). „Bestellen” bij SLA KEUKEN betekent: maken of omvullen.</li>
+                <li><b>Kip (02-12-2026):</b> kip geroosterd bio en Sesame Chili Chicken staan op de tellijst, per zak van 2,5 kg. Alleen tellen, zodat je na elke levering ziet hoeveel er nog is; de telling komt ook in de naleverlijst van SLAbase.</li>
                 <li><b>Dateables (bakjes van 10, 08-11-2026):</b> één weekbestelling bij Dateables (bestellen vóór vr 11:00, ophalen zo). De telling van do-avond t/m za-ochtend geeft het besteladvies: aanvullen tot PAR = een week winkelvraag + de zondaglevering + buffer (Coco 21, Berry 16, Matcha 14 bakjes, 01-12-2026). Andere dagen: alleen ⚠️ signaal als de voorraad onder de piek van de volgende levering zit.</li>
             </ul>
         </details>
@@ -500,6 +501,12 @@
             { id: 'keuken-dukkah', artikel: '', naam: "SLA'S DUKKAH box (1 kg)", leverancier: 'SLA KEUKEN', locatie: 'MAGAZIJN', categorie: 'TOPPINGS', par: 9, min: 6, telEenheid: 'box (1 kg)', slabase: '9007', vraag: { di: [6, 6], do: [3, 3], za: [4, 4] } }, // 01-12: SLAbase 9007: sinds 25-11; eerste levering (13) was de opstartvulling. Daarna DI 6, DO 3, ZA 4 -> piek 6 x 1.5. Bestellen = maken (recept HW-09)
             { id: 'keuken-croutons', artikel: '', naam: 'DESEM CROUTONS box (1 kg)', leverancier: 'SLA KEUKEN', locatie: 'MAGAZIJN', categorie: 'TOPPINGS', par: 18, min: 12, telEenheid: 'box (1 kg)', slabase: '6017', vraag: { di: [7, 7], do: [11, 11], za: [12, 12] } }, // 01-12: SLAbase 6017: sinds 25-11; eerste levering (14) was de opstartvulling. Daarna DI 7, DO 11, ZA 12 -> piek 12 x 1.5. Bestellen = maken (recept HW-15)
             { id: 'dunyong-furikake', artikel: '27316', naam: 'FURIKAKE wasabi Okaya zak (500 g)', leverancier: 'DUN YONG', locatie: 'MAGAZIJN', categorie: 'TOPPINGS', par: 6, min: 4, telEenheid: 'zak (500 g)', slabase: '9006', vraag: { di: [3, 3], do: [4, 4], za: [1, 1] } }, // 01-12: SLAbase 9006: sinds 25-11; eerste levering (13) was de opstartvulling. Daarna DI 3, DO 4, ZA 1 -> piek 4 x 1.5
+
+            // ── EIWIT · eigen productie · ORDERPICK CEL
+            // 02-12-2026 (Jop): de twee soorten kip op de tellijst, zodat je na elke levering weet hoeveel er nog is.
+            // Geteld in de SLAbase-eenheid (zak 2,5 kg). Alleen tellen: de keuken maakt ze zelf, de app bestelt niets.
+            { id: 'keuken-kip', artikel: '', naam: 'KIP geroosterd bio zak (2,5 kg)', leverancier: 'SLA KEUKEN', locatie: 'ORDERPICK CEL', categorie: 'EIWIT', par: 0, min: 0, telEenheid: 'zak (2,5 kg)', slabase: '4005' },
+            { id: 'keuken-sesamekip', artikel: '', naam: 'SESAME CHILI CHICKEN (kip) zak (2,5 kg)', leverancier: 'SLA KEUKEN', locatie: 'ORDERPICK CEL', categorie: 'EIWIT', par: 0, min: 0, telEenheid: 'zak (2,5 kg)', slabase: '4018' },
 
             // ── NON-FOOD · JK VERPAKKINGEN · MAGAZIJN — WEEKTELLING (woensdag)
             { id: 'jk-kookzakken', artikel: '', naam: 'KOOKZAKKEN keuken kip', leverancier: 'JK VERPAKKINGEN', locatie: 'MAGAZIJN', categorie: 'NON-FOOD', par: 0, min: 0, telEenheid: 'zak (100 stuks)', ritme: 'week' },
@@ -1199,6 +1206,15 @@
                 body += 'LET OP — mogelijk tekort (wordt NIET automatisch besteld):\n' + lijn + '\n';
                 signalen.forEach(({ p, s }) => {
                     body += `  ${p.leverancier} · ${p.naam}: ${s.beschikbaar} beschikbaar${s.vast ? ' (voorraad ' + s.voorraad + ' + vaste levering ' + s.vast + ')' : ''}, vraag ${s.dag} ±${fmtNum(s.gem)} / piek ${fmtNum(s.max)} → ${s.tekort} extra nodig voor de piek\n`;
+                });
+                body += '\n';
+            }
+            // Kip: alleen geteld, maar wel in de mail zodat je ziet hoeveel er na de levering nog is
+            const kip = products.filter(p => p.categorie === 'EIWIT');
+            if (kip.length > 0) {
+                body += 'VOORRAAD KIP (alleen geteld):\n' + lijn + '\n';
+                kip.forEach(p => {
+                    body += `  ${p.naam}: ${isGeteld(p) ? counts[p.id] + ' × ' + (p.telEenheid || 'stuk') : 'niet geteld'}\n`;
                 });
                 body += '\n';
             }
