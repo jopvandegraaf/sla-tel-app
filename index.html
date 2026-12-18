@@ -388,7 +388,7 @@
                 <li><b>Ook keukenverbruik:</b> citroen en komkommer gaan ook de eigen productie in (dressings, zoetzure komkommer). Die PAR/MIN blijven daarom op het oude niveau, ook al bestellen de winkels minder.</li>
                 <li><b>JK (woensdag):</b> MIN ≈ een normale week, PAR ≈ twee weken en minstens de grootste weekbestelling. Alleen winkelvraag — eigen keukenverbruik zit er niet in.</li>
                 <li><b>Vaste afspraken blijven:</b> koffie, gember, honing, spirulina, thee, hennepzaad, bananen, brood. Munt en platte peterselie gaan zoals koriander vroeger: per tempex van 20 bos, bij 1 of minder aanvullen tot 2.</li>
-                <li><b>Alleen tellen + ⚠️ signaal:</b> granaatappel (vaste levering di 12, do 11, za 16 dozen sinds 01-12-2026) en eieren. Zit de voorraad (plus vaste levering) onder de piek, dan staat dat in de mail onder „LET OP”. Pita, matcha en zalm worden alleen geteld.</li>
+                <li><b>Alleen tellen + ⚠️ signaal:</b> granaatappel (vaste levering di 12, do 11, za 16 dozen sinds 01-12-2026) en eieren (per doos van 90 sinds 18-12-2026). Zit de voorraad (plus vaste levering) onder de piek, dan staat dat in de mail onder „LET OP”. Pita, matcha en zalm worden alleen geteld.</li>
                 <li><b>Nieuw menu HW26/27 (bijgewerkt 25-11-2026):</b> koriander, limoen, spinazie, mais, mangopuree, ginger shot, edamame en coco daily delight zijn uit het assortiment en uit de app gehaald (27-11-2026). Nieuw: munt en platte peterselie (Postuma, tempex van 20 bos, de keuken pakt om naar per bos), rucola (Postuma, per 1 kg), boerenkool gesneden (Postuma, per 3 kg) en Danish blue (Udea, per 1 kg). Sinds 01-12-2026 hebben rucola, boerenkool en Danish blue een PAR/MIN: de eerste levering (opstartvulling) telt niet mee, boerenkool loopt via de bestellingen Lemony kale (0,31 zak per box). Nog maar een week cijfers: half december opnieuw bekijken.</li>
                 <li><b>Toppings (01-12-2026):</b> pompoenpitten, dukkah en furikake hebben een PAR/MIN (houdbaar). „Bestellen” bij SLA KEUKEN betekent: maken of omvullen.</li>
                 <li><b>Croutons en kale zelf maken (11-12-2026):</b> de winkels maken croutons en kale zelf. Daarom uit de app: desem croutons (box 1 kg), olijfolie fles en perssinaasappels. Nieuw: desembrood heel voor croutons (Van Menno, per brood 500 g, bestellen per doos van 10), olijfolie bak (3 kg) en zeezout fijn zak (2 kg), afgevuld door de keuken. Boerenkool telt nu per zak van 300 g (Postuma 306.52, doos 12). PAR/MIN op de eerste bestellingen (vr 11-12): na twee weken opnieuw bekijken.</li>
@@ -406,7 +406,7 @@
     </div>
 
     <script>
-        const PARMIN_VERSIE = '11-12-2026';
+        const PARMIN_VERSIE = '18-12-2026';
 
         // PAR/MIN in tel-eenheden (of in PAR-eenheden bij telFactor). vraag = winkelbestellingen uit SLAbase
         // per productiedag [gemiddeld (gewogen), maximum], in dezelfde eenheid als PAR/MIN; vraag.wk = per week (JK).
@@ -472,7 +472,7 @@
             { id: 'postuma-granaat', artikel: '', naam: 'GRANAATAPPELPIT doos (6 bakjes à 100 gr)', leverancier: 'POSTUMA', locatie: 'ORDERPICK CEL', categorie: 'AGF', par: 0, min: 0, vasteLevering: { di: 12, do: 11, za: 16 }, slabase: '8029', vraag: { di: [13, 14], do: [11.2, 13], za: [17, 19] }, signaal: true }, // 10-12: SLAbase 8029, nieuw menu 25-11 t/m 11-12: wo 10/13/14, vr 10/9/13, zo 13/19 | VASTE LEVERING Postuma per 01-12-2026 (Jop): di 12, do 11, za 16 dozen — app bestelt niet, geeft wel signaal als voorraad + vaste levering onder de dagpiek zit
 
             // ── DKW · Kraats · MAGAZIJN
-            { id: 'kraats-eieren', artikel: '', naam: 'EIEREN (doos) 180 stuks - kraats', leverancier: 'Kraats', locatie: 'MAGAZIJN', categorie: 'DKW', par: 0, min: 0, slabase: '9020', vraag: { di: [4.3, 7], do: [2.2, 3], za: [4.1, 5] }, signaal: true }, // 01-12: SLAbase 9020: DI max 7, DO max 3, ZA max 5 — alleen signaal
+            { id: 'kraats-eieren-90', artikel: '', naam: 'EIEREN (doos) 90 stuks - kraats', leverancier: 'Kraats', locatie: 'MAGAZIJN', categorie: 'DKW', par: 0, min: 0, slabase: '9020', vraag: { di: [8.6, 14], do: [4.4, 6], za: [8.2, 10] }, signaal: true }, // 18-12: doos van 90 i.p.v. 180 (SLAbase 9020), vraag x 2: DI max 14, DO max 6, ZA max 10; alleen signaal. Nieuw id zodat tellingen per 180 niet met dozen van 90 mengen
 
             // ── DKW · SOLSTICE · MAGAZIJN
             { id: 'solstice-matcha', artikel: '', naam: 'MATCHA', leverancier: 'SOLSTICE', locatie: 'MAGAZIJN', categorie: 'DKW', par: 0, min: 0 },
